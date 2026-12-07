@@ -7,12 +7,11 @@
 
 ---
 
-## 2. Transport & Auth Contract (Antigravity / MCP 2025-03-26)
-- **Endpoint**: `POST https://mcp.aitherium.com/mcp` (Streamable HTTP JSON-RPC 2.0; optional SSE stream for long-running GPU jobs).
-- **OAuth 2.1 Discovery**:
-  - `GET https://mcp.aitherium.com/.well-known/oauth-protected-resource` → points to AitherIdentity issuer (`https://auth.aitherium.com`), supported scopes (`mcp:read`, `mcp:invoke`, `awpack:manage`, `billing:read`).
-  - Dynamic Client Registration + PKCE so Antigravity's built-in OAuth flow signs users in with one click.
-- **Unauthenticated Request**: Returns `401 Unauthorized` with `WWW-Authenticate: Bearer resource_metadata="https://mcp.aitherium.com/.well-known/oauth-protected-resource"`.
+## 2. Transport & Auth Contract (Verified Live on `AitherMCPGateway`)
+- **Endpoint**: `POST https://mcp.aitherium.com/mcp` (Streamable HTTP JSON-RPC 2.0, backed by 11 live backends — `GET /health` returns `{"status":"healthy","service":"AitherMCPGateway","backends":{"checked":11,"unreachable":[],"primary_ok":true}}`).
+- **OAuth 2.1 Discovery (Live)**:
+  - `GET https://mcp.aitherium.com/.well-known/oauth-protected-resource` → issuer `https://idp.aitherium.com/identity`, scopes `openid`, `profile`, `email`, `roles`, `offline_access`, `agent:read`, `agent:write`, `tools:execute`.
+  - Unauthenticated `POST /mcp` returns `HTTP/2 401` with `WWW-Authenticate: Bearer resource_metadata="https://mcp.aitherium.com/.well-known/oauth-protected-resource"`.
 
 ---
 
