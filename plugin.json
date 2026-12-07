@@ -1,0 +1,18 @@
+{
+  "name": "aitherium",
+  "displayName": "Aitherium",
+  "version": "0.1.0",
+  "description": "Access Aitherium's 2,000+ MCP tools, aw* intelligence stack (awm, awgraph, awfind, awdecide, awgit, awprism), awpack toolpacks, and metered GPU/media capabilities over Streamable HTTP.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Search Aitherium's 2,000+ tools and awpack catalog for my current task",
+    "Recall project memory with awm and map callers across this codebase with awgraph",
+    "Check my active awpack entitlements and credit balance in Aitherium"
+  ],
+  "author": {
+    "name": "Aitherium",
+    "url": "https://aitherium.com"
+  },
+  "homepage": "https://aitherium.com",
+  "repository": "https://github.com/Aitherium/aitherium-plugin"
+}
