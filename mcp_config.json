@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "aitherium": {
-      "url": "https://mcp.aitherium.com/mcp"
+      "url": "https://mcp.aitherium.com/mcp",
+      "oauth": {}
     }
   }
 }
